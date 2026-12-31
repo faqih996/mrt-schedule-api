@@ -11,7 +11,7 @@ import (
 
 type Service interface {
 	GetAllStation() (response []StationResponse, err error)
-	CheckScheduleByStation(id string) (Response []ScheduleResponse, err error)
+	CheckScheduleByStation(id string) (response []ScheduleResponse, err error)
 }
 
 type service struct {
@@ -27,7 +27,7 @@ func NewService() Service {
 }
 
 func (s *service) GetAllStation() (response []StationResponse, err error) {
-	url := "https://beweb-dev.jakartamrt.co.id/middleware/api/datum"
+	url := "https://mrtjakarta.co.id/id/val/stasiuns"
 
 	byteResponse, err := client.DoRequest(s.client, url)
 	if err != nil {
@@ -50,8 +50,8 @@ func (s *service) GetAllStation() (response []StationResponse, err error) {
 	return
 }
 
-func (s *service) CheckSceduleByStation(id string) (response []ScheduleResponse, err error) {
-	url := "https://beweb-dev.jakartamrt.co.id/middleware/api/datum"
+func (s *service) CheckScheduleByStation(id string) (response []ScheduleResponse, err error) {
+	url := "https://mrtjakarta.co.id/id/val/stasiuns"
 
 	byteResponse, err := client.DoRequest(s.client, url)
 	if err != nil {
